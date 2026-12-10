@@ -238,6 +238,12 @@ object TugyiPing {
             if (removed > 0) {
                 Logs.d("Tugyi ping ${country.code}: removed $removed dead nodes")
             }
+            // Report the dead identities to the engine (Hsu,
+            // 2026-12-10: engine does it all itself): the engine
+            // merges >=2-device reports into its blocklist, so a
+            // Myanmar-dead node stops being published. Same
+            // all-dead guard as the removal above.
+            TugyiDeadReport.reportDead(dead)
         }
         // All-down / very-slow: wake the engine NOW so it searches
         // for fresh nodes instead of waiting for the 6-hour run
