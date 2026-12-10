@@ -21,3 +21,6 @@ hysteria2://989aa406-ea9b-11ef-97da-f23c91cfbbc9@01bf04fd-tmm5c0-tnhx9s-1rnrp.sg
 hysteria2://8d0ec7cc-eefa-11ee-9b59-f23c91cfbbc9@0259fa63-tmm5c0-tvb36r-1qwom.sg7.hyhuawei.com:443?security=tls&insecure=0#YLT%20(%20%E1%80%90%E1%80%94%E1%80%BA%E2%80%8B%E1%80%86%E1%80%B1%E1%80%AC%E1%80%84%E1%80%BA%E1%80%90%E1%80%AD%E1%80%AF%E1%80%84%E1%80%BA%E1%80%9C%20%20)%F0%9F%95%AF%EF%B8%8F%20%20%F0%9F%95%AF%EF%B8%8F%20%20%F0%9F%95%AF%EF%B8%8F-6
 hysteria2://61c4be90-6235-11ec-a8bf-f23c91cfbbc9@00048af8-tmeqo0-tr9h64-1f1f1.sg7.hyhuawei.com:443?security=tls&insecure=0#YLT%20(%20%E1%80%90%E1%80%94%E1%80%BA%E2%80%8B%E1%80%86%E1%80%B1%E1%80%AC%E1%80%84%E1%80%BA%E1%80%90%E1%80%AD%E1%80%AF%E1%80%84%E1%80%BA%E1%80%9C%20%20)%F0%9F%95%AF%EF%B8%8F%20%20%F0%9F%95%AF%EF%B8%8F%20%20%F0%9F%95%AF%EF%B8%8F-7
 vless://a29734ee-98cd-4b47-bbb9-ab1efe47a588@sg.gostepnext.com:443?encryption=none&flow=xtls-rprx-vision&fp=chrome&pbk=0YoIuSCuppS3SwPMNztXXn37vRsQQtOxVyIVsTthpzg&security=reality&sid=7ea7b80034b0&sni=www.sony.com&spx=%2F72600bfbe6f34f0&support-x25519mlkem768=true&type=tcp
+
+# 2026-12-10 phone test TH: SS 103.114.203.96:42144 DEAD from Myanmar.
+ss://YWVzLTI1Ni1nY206Y0ZLSWxhUTZscEtRL0tGUzdXZk8zeGxWN0NSYVg4SUlWVVQ1NzA0eFNjcz0@103.114.203.96:42144?type=tcp
