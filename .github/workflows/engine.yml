@@ -109,5 +109,8 @@ jobs:
             echo "No change, nothing to commit."
           else
             git commit -m "Tugyi engine: update TH/SG/US/JP live lists"
+            # main may have moved while probing (e.g. a blocklist push);
+            # rebase the list commit on top so the push cannot be rejected.
+            git pull --rebase origin main
             git push
           fi
