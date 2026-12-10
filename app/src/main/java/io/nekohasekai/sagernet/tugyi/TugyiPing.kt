@@ -212,6 +212,33 @@ object TugyiPing {
         }
         saveRanking(country, ranked)
         Logs.d("Tugyi ping ${country.code}: ${ranked.size}/${results.size} live")
+        // Auto-remove dead nodes (Hsu, 2026-12-10: "မရတော့တဲ့ nodes
+        // တွေ auto ဖယ်ထုတ်မယ်"): a node that failed this test is
+        // deleted from the group, not just dropped from the ranking,
+        // so it is never retried and does not waste the next test.
+        // Guard: if EVERY node failed, the phone's network is the
+        // problem, not the nodes - remove none (the engine wake
+        // below handles all-down, and the list stays for when the
+        // network recovers). The connected country's list is never
+        // tested while its tunnel is live (early return above), so
+        // a live tunnel's profile can never be deleted mid-tunnel.
+        // A removed node returns only when the engine publishes a
+        // changed list and it passes the next test.
+        if (ranked.isNotEmpty()) {
+            val dead = results.filter { it.ping <= 0 }
+            var removed = 0
+            for (profile in dead) {
+                try {
+                    ProfileManager.deleteProfile(group.id, profile.id)
+                    removed++
+                } catch (e: Exception) {
+                    Logs.d("Tugyi ping ${country.code}: remove dead failed: ${e.message}")
+                }
+            }
+            if (removed > 0) {
+                Logs.d("Tugyi ping ${country.code}: removed $removed dead nodes")
+            }
+        }
         // All-down / very-slow: wake the engine NOW so it searches
         // for fresh nodes instead of waiting for the 6-hour run
         // (Hsu, 2026-11-27). Best ms is the ranking's #1 ping.

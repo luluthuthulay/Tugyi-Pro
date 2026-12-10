@@ -83,17 +83,73 @@ object TugyiEngine {
      * Apply the latest GitHub list to this country's group, but only when
      * no tunnel is live. Returns true if the group was (re)loaded.
      * Callers must check isConnected first; this function re-checks anyway.
+     *
+     * Fetch resilience (phone evidence 2026-12-10): the carrier reset
+     * direct connections to raw.githubusercontent.com, so the core's
+     * subscription fetch failed ("connection reset by peer") and the
+     * group kept stale nodes while the tunnel itself worked. So: probe
+     * the raw URL first; if it is unreachable, load via the jsDelivr
+     * mirror of the same file instead (and if the raw load still
+     * fails, retry once via the mirror). The stored subscription link
+     * always stays the raw URL - the mirror is only a fallback.
      */
     suspend fun applyUpdateIfIdle(country: TugyiCountry): Boolean {
         if (DataStore.serviceState.connected) return false
         val group = ensureGroup(country)
-        val ok = GroupUpdater.executeUpdate(group, false)
+        var ok = if (rawReachable(country)) {
+            GroupUpdater.executeUpdate(group, false)
+        } else {
+            false
+        }
+        if (!ok) {
+            ok = updateViaMirror(group, country)
+        }
         if (ok) {
             // executeUpdate re-reads the subscription link, so a fresh
             // fetch hash is recorded by TugyiAutoPull, not here.
             setPending(country, false)
         }
         return ok
+    }
+
+    /** Quick reachability probe of the raw live file. Blocking;
+     * callers run on a background dispatcher. */
+    private fun rawReachable(country: TugyiCountry): Boolean {
+        val request = okhttp3.Request.Builder()
+            .url(TugyiCountry.liveUrl(country))
+            .header("User-Agent", "TugyiPro/1.0")
+            .build()
+        return try {
+            probeClient.newCall(request).execute().use { it.isSuccessful }
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    private val probeClient by lazy {
+        okhttp3.OkHttpClient.Builder()
+            .connectTimeout(8, java.util.concurrent.TimeUnit.SECONDS)
+            .readTimeout(8, java.util.concurrent.TimeUnit.SECONDS)
+            .callTimeout(10, java.util.concurrent.TimeUnit.SECONDS)
+            .build()
+    }
+
+    /** Load the group via the mirror link, then restore the raw link
+     * as the stored subscription (raw stays canonical/freshest). */
+    private suspend fun updateViaMirror(group: ProxyGroup, country: TugyiCountry): Boolean {
+        val subscription = group.subscription ?: return false
+        val original = subscription.link
+        subscription.link = TugyiCountry.mirrorUrl(country)
+        return try {
+            GroupUpdater.executeUpdate(group, false)
+        } finally {
+            subscription.link = original
+            try {
+                GroupManager.updateGroup(group)
+            } catch (e: Exception) {
+                io.nekohasekai.sagernet.ktx.Logs.d("Tugyi mirror link restore failed: ${e.message}")
+            }
+        }
     }
 
     /** Select a profile (by ranking index) as the next tunnel profile. */

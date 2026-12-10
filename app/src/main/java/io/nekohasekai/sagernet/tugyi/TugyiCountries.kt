@@ -41,6 +41,19 @@ enum class TugyiCountry(
         fun liveUrl(country: TugyiCountry): String =
             GITHUB_RAW_BASE + country.liveFile
 
+        /** Mirror of the same live files on the jsDelivr CDN.
+         * Phone evidence 2026-12-10: the carrier reset direct
+         * connections to raw.githubusercontent.com ("connection
+         * reset by peer"), so the list refresh failed while the
+         * tunnel itself worked. The mirror serves the identical
+         * repo files from a different host; it is only a fallback
+         * (the raw URL stays primary - it is fresher). */
+        const val MIRROR_BASE =
+            "https://cdn.jsdelivr.net/gh/luluthuthulay/Tugyi-Pro@main/output/"
+
+        fun mirrorUrl(country: TugyiCountry): String =
+            MIRROR_BASE + country.liveFile
+
         /** The whole region list, in display order. */
         fun all(): List<TugyiCountry> = entries
     }

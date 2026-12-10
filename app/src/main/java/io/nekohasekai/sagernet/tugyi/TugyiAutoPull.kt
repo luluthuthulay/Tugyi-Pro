@@ -48,15 +48,31 @@ object TugyiAutoPull {
                     val text = fetch(country) ?: continue
                     val hash = TugyiEngine.hashOf(text)
                     if (hash == TugyiEngine.lastHash(country)) continue
-                    // Changed list found. Record it, then apply only if idle.
-                    TugyiEngine.saveHash(country, hash)
+                    // Changed list found.
                     if (DataStore.serviceState.connected) {
+                        // Apply later (next tap / tunnel stop); record
+                        // the hash now so the pending list is not
+                        // re-detected every poll. If the later apply
+                        // fails, pending stays set and retries.
+                        TugyiEngine.saveHash(country, hash)
                         TugyiEngine.setPending(country, true)
-                    } else {
-                        TugyiEngine.applyUpdateIfIdle(country)
+                    } else if (TugyiEngine.applyUpdateIfIdle(country)) {
+                        // Record the hash ONLY after a successful
+                        // apply. Saving it first (the old order) left
+                        // the group stale when the apply fetch failed:
+                        // the hash said "current" while the group
+                        // still held the old nodes (phone evidence
+                        // 2026-12-10: carrier reset the fetch).
+                        TugyiEngine.saveHash(country, hash)
                         // New list in the app: ping-check it in the
-                        // background (n/a dropped, ms kept, lowest first).
+                        // background (dead nodes removed, ms kept,
+                        // lowest first).
                         TugyiPing.testCountryAsync(country, force = true)
+                    } else {
+                        // Apply failed (fetch blocked?): keep the old
+                        // hash so the next poll retries instead of
+                        // waiting for a new engine publish.
+                        Logs.d("Tugyi auto-pull ${country.code}: apply failed, will retry")
                     }
                 } catch (e: Exception) {
                     // Silent fallback: keep the last saved live list.
@@ -82,15 +98,29 @@ object TugyiAutoPull {
         pollJob = null
     }
 
-    private fun fetch(country: TugyiCountry): String? {
+    /** Fetch the live file: GitHub raw first (freshest), then the
+     * jsDelivr mirror of the same file. Phone evidence 2026-12-10:
+     * the carrier reset direct connections to
+     * raw.githubusercontent.com, so the refresh failed while the
+     * tunnel worked. The mirror is a different host serving the
+     * identical repo content. */
+    private fun fetch(country: TugyiCountry): String? =
+        fetchFrom(TugyiCountry.liveUrl(country))
+            ?: fetchFrom(TugyiCountry.mirrorUrl(country))
+
+    private fun fetchFrom(url: String): String? {
         val request = Request.Builder()
-            .url(TugyiCountry.liveUrl(country))
+            .url(url)
             .header("User-Agent", "TugyiPro/1.0")
             .header("Cache-Control", "no-cache")
             .build()
-        client.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) return null
-            return response.body?.string()?.takeIf { it.isNotBlank() }
+        return try {
+            client.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) null
+                else response.body?.string()?.takeIf { it.isNotBlank() }
+            }
+        } catch (e: Exception) {
+            null
         }
     }
 }
