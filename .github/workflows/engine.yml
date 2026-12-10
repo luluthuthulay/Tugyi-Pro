@@ -43,13 +43,19 @@ jobs:
           TUGYI_MAX_TEST: "100"
           TUGYI_TOP_N: "10"
           TUGYI_WORKERS: "10"
+          # Source discovery runs in job A only (2026-12-10
+          # automation); both jobs merge phone-reported dead nodes.
+          TUGYI_DISCOVER: "1"
         run: python3 engine/test_nodes.py sg th
 
       - name: Upload output
         uses: actions/upload-artifact@v4
         with:
           name: engine-a
-          path: output/
+          path: |
+            output/
+            engine/blocklist.txt
+            engine/sources-auto.json
           if-no-files-found: error
 
   engine-b:
@@ -79,7 +85,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: engine-b
-          path: output/
+          path: |
+            output/
+            engine/blocklist.txt
+            engine/sources-auto.json
           if-no-files-found: error
 
   commit:
@@ -94,17 +103,24 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: artifacts
-          merge-multiple: true
 
       - name: Commit output if changed
         run: |
-          cp artifacts/sg.txt artifacts/th.txt output/ 2>/dev/null || true
-          cp artifacts/us.txt artifacts/jp.txt output/ 2>/dev/null || true
+          cp artifacts/engine-a/output/sg.txt artifacts/engine-a/output/th.txt output/ 2>/dev/null || true
+          cp artifacts/engine-b/output/us.txt artifacts/engine-b/output/jp.txt output/ 2>/dev/null || true
           ls -l output/
+          # Automation state (2026-12-10): merge both jobs'
+          # phone-reported blocklist additions + source health /
+          # discovery state, then commit them with the lists.
+          python3 engine/merge_state.py \
+            artifacts/engine-a/engine/blocklist.txt \
+            artifacts/engine-b/engine/blocklist.txt \
+            artifacts/engine-a/engine/sources-auto.json \
+            artifacts/engine-b/engine/sources-auto.json
           git config user.name "tugyi-engine"
           git config user.email "tugyi-engine@users.noreply.github.com"
           git rm -q output/hk.txt 2>/dev/null || true
-          git add output/sg.txt output/th.txt output/us.txt output/jp.txt
+          git add output/sg.txt output/th.txt output/us.txt output/jp.txt engine/blocklist.txt engine/sources-auto.json
           if git diff --cached --quiet; then
             echo "No change, nothing to commit."
           else

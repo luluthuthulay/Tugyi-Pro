@@ -120,6 +120,7 @@ Limits, stated plainly:
 """
 import base64
 import csv
+import datetime
 import io
 import json
 import os
@@ -184,8 +185,9 @@ SOURCES = {
     "sg": [
         ("https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-SG.txt", True),
         ("https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/Countries/Singapore.txt", True),
-        (YLT_URL, False),
-        (YLT_FILE, False),
+        # YLT sources retired 2026-12-10: provider expired 2026-12-05
+        # and all 7 SG nodes are phone-dead from Myanmar (Termux
+        # test); the identities stay in engine/blocklist.txt.
         ("https://radarhub.top/v2ray.txt", False),
         ("https://raw.githubusercontent.com/rtwo2/FastNodes/main/sub/verified.txt", False),
         ("https://raw.githubusercontent.com/hamzawih0/zorVPN/main/ZorVPN-nodes.txt", False),
@@ -765,10 +767,260 @@ def load_blocklist():
 
 BLOCKLIST = load_blocklist()
 
+# ------------------------------------------------------------------
+# Full automation (Hsu, 2026-12-10: "အခုလုပ်နေတဲ့ process တွေအကုန်
+# engine က လုပ်ရမယ် အသစ်ရှာတာတွေရော" - the engine must do all of
+# it itself, including finding new nodes). Three loops, all
+# fail-soft (any error keeps the previous behaviour):
+#  1. Myanmar dead-report loop: phones running Tugyi Pro report
+#     ping-dead node identities to the Lovable proxy; the engine
+#     fetches the >=2-device list each run and merges it into the
+#     blocklist automatically. No manual Termux test any more.
+#  2. Source discovery: GitHub search for recently-updated
+#     free-node repos (Hsu's rule: only currently-updated links);
+#     subscription files found there join the candidate pool after
+#     the same pattern filter + probe as every other source.
+#  3. Source health: a source that fails to fetch or yields zero
+#     kept nodes 3 runs in a row for a country is dropped
+#     automatically and retried after a week.
+# State lives in engine/sources-auto.json; the workflow's commit
+# job merges both probe jobs' copies (engine/merge_state.py) and
+# commits it with the lists.
+# ------------------------------------------------------------------
+
+DEAD_LIST_URL = "https://tugyi-pro-download-hub.lovable.app/api/nodes/dead-list"
+AUTO_STATE_FILE = "engine/sources-auto.json"
+RUN_TS = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _http_get(url, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": "tugyi-engine"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def merge_dead_reports(blocked):
+    """Fetch phone-reported Myanmar-dead identities (>=2 devices,
+    served by the Lovable proxy) and merge the new ones into the
+    blocklist, in memory and in engine/blocklist.txt (the workflow
+    commits the file back)."""
+    try:
+        data = json.loads(_http_get(DEAD_LIST_URL).decode())
+        idents = []
+        for it in data.get("identities", []):
+            try:
+                ident = (str(it.get("scheme", "")).lower(),
+                         str(it.get("credential", "")),
+                         str(it.get("host", "")).lower(),
+                         int(it.get("port", 0)))
+            except Exception:
+                continue
+            if ident[0] and ident[2] and ident[3]:
+                idents.append(ident)
+    except Exception as e:
+        print(f"[engine] dead-list fetch failed, continuing: {e}", flush=True)
+        return blocked
+    new = [i for i in idents if i not in blocked]
+    if new:
+        try:
+            with open("engine/blocklist.txt", "a") as f:
+                f.write(f"\n# auto {RUN_TS[:10]}: phone-reported dead from "
+                        f"Myanmar ({len(new)} identities, >=2 devices)\n")
+                for scheme, cred, host, port in new:
+                    f.write(f"{scheme}://{cred}@{host}:{port}\n")
+        except Exception as e:
+            print(f"[engine] blocklist append failed: {e}", flush=True)
+        blocked |= set(new)
+    print(f"[engine] dead-list: {len(idents)} reported, {len(new)} new blocked",
+          flush=True)
+    return blocked
+
+
+def load_auto_state():
+    try:
+        with open(AUTO_STATE_FILE) as f:
+            st = json.load(f)
+        if isinstance(st, dict):
+            st.setdefault("sources", {})
+            st.setdefault("health", {})
+            st.setdefault("last_discovery", "")
+            return st
+    except Exception:
+        pass
+    return {"sources": {}, "health": {}, "last_discovery": ""}
+
+
+def save_auto_state(state):
+    try:
+        with open(AUTO_STATE_FILE, "w") as f:
+            json.dump(state, f, indent=1, sort_keys=True)
+    except Exception as e:
+        print(f"[engine] auto-state save failed: {e}", flush=True)
+
+
+AUTO_STATE = load_auto_state()
+
+
+def _health_key(url, code):
+    return f"{url}#{code}"
+
+
+def source_active(url, code, state):
+    """False while a source is dropped for this country (3 dead
+    runs in a row); a dropped source gets one retry after 7 days."""
+    ent = state["health"].get(_health_key(url, code))
+    if not ent or not ent.get("dropped"):
+        return True
+    try:
+        dropped_at = datetime.datetime.strptime(
+            ent.get("dropped_at", ""), "%Y-%m-%dT%H:%M:%SZ").replace(
+            tzinfo=datetime.timezone.utc)
+        if (datetime.datetime.now(datetime.timezone.utc) - dropped_at).days >= 7:
+            ent["dropped"] = False
+            ent["dead_streak"] = 0
+            ent["updated_run"] = RUN_TS
+            print(f"[engine] retrying dropped source for {code}: {url}",
+                  flush=True)
+            return True
+    except Exception:
+        pass
+    return False
+
+
+def record_health(url, code, ok, state):
+    key = _health_key(url, code)
+    ent = state["health"].setdefault(key, {"dead_streak": 0, "dropped": False})
+    if ok:
+        ent["dead_streak"] = 0
+    else:
+        ent["dead_streak"] = int(ent.get("dead_streak", 0)) + 1
+        if ent["dead_streak"] >= 3 and not ent.get("dropped"):
+            ent["dropped"] = True
+            ent["dropped_at"] = RUN_TS
+            print(f"[engine] source dropped for {code} "
+                  f"(3 dead runs): {url}", flush=True)
+    ent["updated_run"] = RUN_TS
+
+
+def effective_sources(code, state):
+    """Manual SOURCES for the country plus auto-discovered sources,
+    minus dropped ones."""
+    out = []
+    for url, specific in SOURCES[code]:
+        if source_active(url, code, state):
+            out.append((url, specific))
+    manual_urls = {u for u, _ in SOURCES[code]}
+    for url, ent in state["sources"].items():
+        if url in manual_urls:
+            continue
+        if code not in ent.get("countries", []):
+            continue
+        if source_active(url, code, state):
+            out.append((url, False))
+    return out
+
+
+DISCOVERY_QUERIES = [
+    "free v2ray subscription",
+    "v2ray free nodes",
+    "sing-box free subscription",
+    "free proxy subscription nodes",
+]
+_SUB_NAME_HINTS = ("sub", "node", "v2ray", "config", "countr", "free", "proxy")
+
+
+def _repo_subscription_urls(full_name, branch):
+    """Raw URLs of likely subscription files in a repo (bounded)."""
+    try:
+        tree = json.loads(_http_get(
+            f"https://api.github.com/repos/{full_name}/git/trees/"
+            f"{branch}?recursive=1", timeout=25).decode())
+    except Exception:
+        return []
+    out = []
+    for item in tree.get("tree", []):
+        path = item.get("path", "")
+        low = path.lower()
+        if item.get("type") != "blob":
+            continue
+        if not (low.endswith(".txt") or low.endswith(".md")):
+            continue
+        if any(h in low for h in _SUB_NAME_HINTS):
+            out.append(
+                f"https://raw.githubusercontent.com/{full_name}/{branch}/{path}")
+        if len(out) >= 6:
+            break
+    return out
+
+
+def discover_sources(state):
+    """Find new free-node sources on GitHub. Only repos pushed in
+    the last 7 days (Hsu's rule: added links must be currently
+    updated). A URL joins state only if it yields >=5 parseable
+    nodes; the pattern filter + probe still decide what ships."""
+    if os.environ.get("TUGYI_DISCOVER") != "1":
+        return 0
+    try:
+        last_dt = datetime.datetime.strptime(
+            state.get("last_discovery", ""), "%Y-%m-%dT%H:%M:%SZ").replace(
+            tzinfo=datetime.timezone.utc)
+        if (datetime.datetime.now(datetime.timezone.utc)
+                - last_dt).total_seconds() < 6 * 3600:
+            print("[engine] discovery skipped (ran <6h ago)", flush=True)
+            return 0
+    except Exception:
+        pass
+    since = (datetime.datetime.now(datetime.timezone.utc)
+             - datetime.timedelta(days=7)).strftime("%Y-%m-%d")
+    added = 0
+    seen_repos = set()
+    for q in DISCOVERY_QUERIES:
+        try:
+            url = ("https://api.github.com/search/repositories?q="
+                   + urllib.parse.quote(f"{q} pushed:>{since}")
+                   + "&sort=updated&order=desc&per_page=8")
+            data = json.loads(_http_get(url, timeout=25).decode())
+        except Exception as e:
+            print(f"[engine] discovery query failed ({q}): {e}", flush=True)
+            continue
+        for repo in data.get("items", []):
+            full = repo.get("full_name", "")
+            if not full or full in seen_repos:
+                continue
+            seen_repos.add(full)
+            branch = repo.get("default_branch", "main")
+            for raw_url in _repo_subscription_urls(full, branch):
+                if raw_url in state["sources"]:
+                    continue
+                try:
+                    text = _http_get(raw_url, timeout=20).decode(errors="ignore")
+                except Exception:
+                    continue
+                uris = [u for u in decode_subscription(text)
+                        if node_identity(u) is not None]
+                if len(uris) < 5:
+                    continue
+                countries = [c for c in ("sg", "th", "us", "jp")
+                             if any(matches_country(u, c) for u in uris[:200])]
+                if not countries:
+                    countries = ["sg", "th", "us", "jp"]
+                state["sources"][raw_url] = {
+                    "countries": countries,
+                    "auto": True,
+                    "first_seen": RUN_TS,
+                    "updated_run": RUN_TS,
+                }
+                added += 1
+                print(f"[engine] discovered source: {raw_url} "
+                      f"({len(uris)} nodes, {','.join(countries)})", flush=True)
+    state["last_discovery"] = RUN_TS
+    print(f"[engine] discovery done: {added} new sources", flush=True)
+    return added
+
 def run_country(code):
     seen = set()
     unique = []  # list of (uri, source_url)
-    for url, already_specific in SOURCES[code]:
+    for url, already_specific in effective_sources(code, AUTO_STATE):
         try:
             print(f"[{code}] fetching {url}", flush=True)
             raw = read_source(url)
@@ -785,6 +1037,7 @@ def run_country(code):
                 items = [(line, False) for line in decode_subscription(raw)]
         except Exception as e:
             print(f"[{code}] source failed, skipping: {url} ({e})", flush=True)
+            record_health(url, code, False, AUTO_STATE)
             continue
         kept = 0
         for line, is_amkt in items:
@@ -810,6 +1063,7 @@ def run_country(code):
             unique.append((line, url))
             kept += 1
         print(f"[{code}] {url} -> {len(items)} lines, {kept} kept", flush=True)
+        record_health(url, code, kept > 0, AUTO_STATE)
     # Trusted families (CyberShield gist, YLT key) are phone-proven
     # from Myanmar as families (Hsu: SS19999 connects, SG VLESS
     # Reality matches the proven pattern; YLT Hy2 "exactly right
@@ -921,6 +1175,11 @@ def main():
             print(f"[engine] unknown country, skipping: {c}", flush=True)
     codes = known
     os.makedirs("output", exist_ok=True)
+    # Automation loops (2026-12-10): merge phone-reported dead
+    # nodes into the blocklist, discover new sources, then probe.
+    global BLOCKLIST
+    BLOCKLIST = merge_dead_reports(BLOCKLIST)
+    discover_sources(AUTO_STATE)
     for code in codes:
         try:
             top = run_country(code)
@@ -938,6 +1197,7 @@ def main():
         with open(f"output/{code}.txt", "w") as f:
             f.write(encoded + "\n")
         print(f"[{code}] wrote output/{code}.txt with {len(top)} nodes (base64)", flush=True)
+    save_auto_state(AUTO_STATE)
 
 
 if __name__ == "__main__":
