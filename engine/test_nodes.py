@@ -564,7 +564,24 @@ def node_identity(uri):
         parsed = urllib.parse.urlparse(f"//{hostport}")
         if not parsed.hostname or not parsed.port:
             return None
-        return (scheme.lower(), userinfo, parsed.hostname.lower(), parsed.port)
+        # Normalize the credential so the same server matches across
+        # encodings (2026-12-10 dead-report loop: phones report the
+        # bean's raw credential, sources carry URI userinfo):
+        # - SS: base64(method:password) and plain method:password
+        #   both become "method:password".
+        # - Others: percent-decode (a source may %XX-encode a
+        #   password the phone reports decoded).
+        credential = userinfo
+        if scheme.lower() == "ss":
+            try:
+                decoded = b64decode_padded(userinfo).decode()
+                if ":" in decoded:
+                    credential = decoded
+            except Exception:
+                pass
+        else:
+            credential = urllib.parse.unquote(userinfo)
+        return (scheme.lower(), credential, parsed.hostname.lower(), parsed.port)
     except Exception:
         return None
 
