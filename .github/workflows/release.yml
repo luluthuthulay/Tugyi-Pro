@@ -24,7 +24,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Golang Status
-        run: find buildScript libcore/*.sh | xargs cat | sha1sum > golang_status
+        # sort: find order is filesystem-dependent, and an unsorted
+        # concatenation made this hash differ between runners, so
+        # the libcore cache key mismatched between jobs and the
+        # build jobs never restored libcore.aar (v1.0.33 run
+        # 48519443233: 139 unresolved libcore symbols).
+        run: find buildScript libcore/*.sh | sort | xargs cat | sha1sum > golang_status
       - name: Libcore Status
         run: git ls-files libcore | xargs cat | sha1sum > libcore_status
       - name: LibCore Cache
@@ -48,6 +53,16 @@ jobs:
       - name: Native Build
         if: steps.cache.outputs.cache-hit != 'true'
         run: ./run lib core
+      - name: Upload LibCore
+        # Hand libcore.aar to the build jobs as a run artifact, not
+        # via the cache: the cache hand-off broke when the key
+        # computation differed between runners (v1.0.33 run
+        # 48519443233). An artifact is exact within the run. Runs
+        # on cache hit too (the aar was restored to the same path).
+        uses: actions/upload-artifact@v4
+        with:
+          name: libcore
+          path: app/libs/libcore.aar
   build:
     name: Build OSS APK
     runs-on: ubuntu-latest
@@ -56,16 +71,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Golang Status
-        run: find buildScript libcore/*.sh | xargs cat | sha1sum > golang_status
-      - name: Libcore Status
-        run: git ls-files libcore | xargs cat | sha1sum > libcore_status
-      - name: LibCore Cache
-        uses: actions/cache@v4
+      - name: Download LibCore
+        # libcore.aar comes from the libcore job's artifact (exact
+        # within this run). The old cache restore missed when the
+        # cache key differed between runners (v1.0.33 run
+        # 48519443233: Gradle failed with 139 unresolved libcore
+        # symbols).
+        uses: actions/download-artifact@v4
         with:
-          path: |
-            app/libs/libcore.aar
-          key: ${{ hashFiles('.github/workflows/*', 'golang_status', 'libcore_status') }}
+          name: libcore
+          path: app/libs
       - name: Gradle cache
         uses: actions/cache@v4
         with:
@@ -134,16 +149,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Golang Status
-        run: find buildScript libcore/*.sh | xargs cat | sha1sum > golang_status
-      - name: Libcore Status
-        run: git ls-files libcore | xargs cat | sha1sum > libcore_status
-      - name: LibCore Cache
-        uses: actions/cache@v4
+      - name: Download LibCore
+        # Same artifact hand-off as the OSS job (see there).
+        uses: actions/download-artifact@v4
         with:
-          path: |
-            app/libs/libcore.aar
-          key: ${{ hashFiles('.github/workflows/*', 'golang_status', 'libcore_status') }}
+          name: libcore
+          path: app/libs
       - name: Gradle cache
         uses: actions/cache@v4
         with:
