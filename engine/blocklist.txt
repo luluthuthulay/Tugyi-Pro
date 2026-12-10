@@ -24,3 +24,6 @@ vless://a29734ee-98cd-4b47-bbb9-ab1efe47a588@sg.gostepnext.com:443?encryption=no
 
 # 2026-12-10 phone test TH: SS 103.114.203.96:42144 DEAD from Myanmar.
 ss://YWVzLTI1Ni1nY206Y0ZLSWxhUTZscEtRL0tGUzdXZk8zeGxWN0NSYVg4SUlWVVQ1NzA0eFNjcz0@103.114.203.96:42144?type=tcp
+
+# 2026-12-10 phone test SG re-test: VLESS 149.88.106.72:52014 DEAD from Myanmar.
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@149.88.106.72:52014?flow=xtls-rprx-vision&fp=chrome&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&spx=%2F%3FTELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM&type=tcp
