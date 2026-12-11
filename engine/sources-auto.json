@@ -3,255 +3,495 @@
   "https://docs.google.com/spreadsheets/d/1rJPmAULZqM9M4gICys_EQxUGDGhHmRB2l9DG_xTFR9k/export?format=csv#jp": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://docs.google.com/spreadsheets/d/1rJPmAULZqM9M4gICys_EQxUGDGhHmRB2l9DG_xTFR9k/export?format=csv#sg": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://docs.google.com/spreadsheets/d/1rJPmAULZqM9M4gICys_EQxUGDGhHmRB2l9DG_xTFR9k/export?format=csv#th": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://docs.google.com/spreadsheets/d/1rJPmAULZqM9M4gICys_EQxUGDGhHmRB2l9DG_xTFR9k/export?format=csv#us": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://gist.githubusercontent.com/cybershieldvpn/d7981da88de440c4ef8ee9271b32eb6f/raw/cybershieldvpn#jp": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://gist.githubusercontent.com/cybershieldvpn/d7981da88de440c4ef8ee9271b32eb6f/raw/cybershieldvpn#sg": {
-   "dead_streak": 1,
+   "dead_streak": 2,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://gist.githubusercontent.com/cybershieldvpn/d7981da88de440c4ef8ee9271b32eb6f/raw/cybershieldvpn#us": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://radarhub.top/v2ray.txt#jp": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://radarhub.top/v2ray.txt#sg": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://radarhub.top/v2ray.txt#us": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:08Z"
+  },
+  "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/Countries/Canada.txt#jp": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/Countries/Canada.txt#sg": {
-   "dead_streak": 1,
+   "dead_streak": 2,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/Countries/Canada.txt#th": {
+   "dead_streak": 2,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/Countries/Canada.txt#us": {
    "dead_streak": 1,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/Countries/Japan.txt#jp": {
-   "dead_streak": 0,
+   "dead_streak": 1,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/Countries/Singapore.txt#sg": {
-   "dead_streak": 0,
+   "dead_streak": 1,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/Countries/United_States.txt#us": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0001.txt#sg": {
-   "dead_streak": 1,
+   "dead_streak": 2,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0002.txt#sg": {
-   "dead_streak": 0,
+   "dead_streak": 1,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0003.txt#jp": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0003.txt#sg": {
-   "dead_streak": 1,
-   "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
-  },
-  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0003.txt#th": {
-   "dead_streak": 1,
-   "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
-  },
-  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0004.txt#sg": {
-   "dead_streak": 1,
-   "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
-  },
-  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0004.txt#th": {
-   "dead_streak": 1,
-   "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
-  },
-  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0005.txt#sg": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
-  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0006.txt#th": {
+  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0003.txt#th": {
+   "dead_streak": 2,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0003.txt#us": {
    "dead_streak": 1,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:08Z"
+  },
+  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0004.txt#jp": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:08Z"
+  },
+  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0004.txt#sg": {
+   "dead_streak": 0,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0004.txt#th": {
+   "dead_streak": 2,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0004.txt#us": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:08Z"
+  },
+  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0005.txt#sg": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0006.txt#th": {
+   "dead_streak": 2,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-AE.txt#sg": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-AE.txt#th": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-JP.txt#jp": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-SG.txt#sg": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-US.txt#us": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:08Z"
+  },
+  "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt#jp": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt#sg": {
-   "dead_streak": 1,
+   "dead_streak": 2,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt#th": {
+   "dead_streak": 2,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt#us": {
    "dead_streak": 1,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:08Z"
+  },
+  "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.txt#jp": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.txt#sg": {
-   "dead_streak": 1,
+   "dead_streak": 2,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.txt#th": {
+   "dead_streak": 2,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.txt#us": {
    "dead_streak": 1,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:08Z"
+  },
+  "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt#jp": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt#sg": {
-   "dead_streak": 1,
+   "dead_streak": 2,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt#th": {
+   "dead_streak": 2,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt#us": {
    "dead_streak": 1,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:08Z"
+  },
+  "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/trojan.txt#sg": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/trojan.txt#th": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt#jp": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt#sg": {
-   "dead_streak": 1,
+   "dead_streak": 2,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt#th": {
+   "dead_streak": 2,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt#us": {
    "dead_streak": 1,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:08Z"
+  },
+  "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/vless.txt#jp": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/vless.txt#sg": {
-   "dead_streak": 1,
+   "dead_streak": 2,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/vless.txt#th": {
+   "dead_streak": 2,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/vless.txt#us": {
    "dead_streak": 1,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/static/sub_en#us": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:08Z"
+  },
+  "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/v2ray.config.txt#sg": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/v2ray.config.txt#th": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/freenodess/freenodess/main/nodes/v2ray-base64.txt#sg": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/freenodess/freenodess/main/nodes/v2ray-base64.txt#th": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt#jp": {
+   "dead_streak": 0,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt#sg": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt#us": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:08Z"
+  },
+  "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub_base64.txt#jp": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub_base64.txt#sg": {
+   "dead_streak": 2,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub_base64.txt#us": {
    "dead_streak": 1,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:08Z"
+  },
+  "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt#jp": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:08Z"
+  },
+  "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt#us": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/hamzawih0/zorVPN/main/ZorVPN-nodes.txt#jp": {
-   "dead_streak": 1,
+   "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/hamzawih0/zorVPN/main/ZorVPN-nodes.txt#sg": {
-   "dead_streak": 1,
+   "dead_streak": 2,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/hamzawih0/zorVPN/main/ZorVPN-nodes.txt#us": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/khaingzaw883495-blip/amkt-free/main/amkt-free.txt#jp": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/khaingzaw883495-blip/amkt-free/main/amkt-free.txt#sg": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/khaingzaw883495-blip/amkt-free/main/amkt-free.txt#th": {
-   "dead_streak": 1,
+   "dead_streak": 2,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/khaingzaw883495-blip/amkt-free/main/amkt-free.txt#us": {
    "dead_streak": 0,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:08Z"
+  },
+  "https://raw.githubusercontent.com/ma-1003/pony-nodes/main/dist/sub.txt#th": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/ma-1003/pony-nodes/main/dist/sub_base64.txt#th": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/STATUS.md#sg": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/STATUS.md#th": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all-base64.txt#sg": {
+   "dead_streak": 0,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all-base64.txt#th": {
+   "dead_streak": 0,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt#sg": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt#th": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best-base64.txt#sg": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best-base64.txt#th": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt#sg": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt#th": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/nostalume/FreeNodes/main/nodes/merged.txt#th": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/nostalume/FreeNodes/main/nodes/v2ray.txt#th": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/rtwo2/FastNodes/main/sub/verified.txt#jp": {
-   "dead_streak": 1,
+   "dead_streak": 2,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/rtwo2/FastNodes/main/sub/verified.txt#sg": {
-   "dead_streak": 1,
+   "dead_streak": 2,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/rtwo2/FastNodes/main/sub/verified.txt#us": {
+   "dead_streak": 2,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:08Z"
+  },
+  "https://raw.githubusercontent.com/xyfqzy/free-nodes/main/docs/subscriptions/base64.txt#sg": {
    "dead_streak": 1,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:44Z"
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/xyfqzy/free-nodes/main/docs/subscriptions/base64.txt#th": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt#jp": {
+   "dead_streak": 1,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:08Z"
   },
   "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt#sg": {
+   "dead_streak": 2,
+   "dropped": false,
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt#us": {
    "dead_streak": 1,
    "dropped": false,
-   "updated_run": "2026-12-10T17:52:43Z"
+   "updated_run": "2026-12-11T09:00:08Z"
   }
  },
- "last_discovery": "2026-12-10T17:52:43Z",
+ "last_discovery": "2026-12-11T09:00:07Z",
  "sources": {
   "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/Countries/Canada.txt": {
    "auto": true,
@@ -318,6 +558,17 @@
    "first_seen": "2026-12-10T17:52:43Z",
    "updated_run": "2026-12-10T17:52:43Z"
   },
+  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-AE.txt": {
+   "auto": true,
+   "countries": [
+    "sg",
+    "th",
+    "us",
+    "jp"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
   "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt": {
    "auto": true,
    "countries": [
@@ -351,6 +602,17 @@
    "first_seen": "2026-12-10T17:52:43Z",
    "updated_run": "2026-12-10T17:52:43Z"
   },
+  "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/trojan.txt": {
+   "auto": true,
+   "countries": [
+    "sg",
+    "th",
+    "us",
+    "jp"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
   "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt": {
    "auto": true,
    "countries": [
@@ -372,6 +634,58 @@
    ],
    "first_seen": "2026-12-10T17:52:43Z",
    "updated_run": "2026-12-10T17:52:43Z"
+  },
+  "https://raw.githubusercontent.com/V2HUBIR/V2HUBIR-Free-V2Ray-Configs-free-Sub/main/sub.txt": {
+   "auto": true,
+   "countries": [
+    "us"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/V2HUBIR/V2HUBIR-Free-V2Ray-Configs-free-Sub/main/sub_base64.txt": {
+   "auto": true,
+   "countries": [
+    "us"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/v2ray.config.txt": {
+   "auto": true,
+   "countries": [
+    "sg",
+    "th",
+    "us",
+    "jp"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/freenodess/freenodess/main/nodes/v2ray-base64.txt": {
+   "auto": true,
+   "countries": [
+    "sg",
+    "th"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/freenodess/freenodess/main/output/nodes.txt": {
+   "auto": true,
+   "countries": [
+    "us"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/freenodess/freenodess/main/output/v2ray-base64.txt": {
+   "auto": true,
+   "countries": [
+    "us"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt": {
    "auto": true,
@@ -401,6 +715,112 @@
    ],
    "first_seen": "2026-12-10T17:52:43Z",
    "updated_run": "2026-12-10T17:52:43Z"
+  },
+  "https://raw.githubusercontent.com/ma-1003/pony-nodes/main/dist/sub.txt": {
+   "auto": true,
+   "countries": [
+    "th",
+    "us",
+    "jp"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/ma-1003/pony-nodes/main/dist/sub_base64.txt": {
+   "auto": true,
+   "countries": [
+    "th",
+    "us",
+    "jp"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/STATUS.md": {
+   "auto": true,
+   "countries": [
+    "sg",
+    "th",
+    "us",
+    "jp"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all-base64.txt": {
+   "auto": true,
+   "countries": [
+    "sg",
+    "th",
+    "us",
+    "jp"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt": {
+   "auto": true,
+   "countries": [
+    "sg",
+    "th",
+    "us",
+    "jp"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best-base64.txt": {
+   "auto": true,
+   "countries": [
+    "sg",
+    "th",
+    "us",
+    "jp"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt": {
+   "auto": true,
+   "countries": [
+    "sg",
+    "th",
+    "us",
+    "jp"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/nostalume/FreeNodes/main/nodes/merged.txt": {
+   "auto": true,
+   "countries": [
+    "th",
+    "us",
+    "jp"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/nostalume/FreeNodes/main/nodes/v2ray.txt": {
+   "auto": true,
+   "countries": [
+    "th",
+    "us",
+    "jp"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
+  },
+  "https://raw.githubusercontent.com/xyfqzy/free-nodes/main/docs/subscriptions/base64.txt": {
+   "auto": true,
+   "countries": [
+    "sg",
+    "th",
+    "us",
+    "jp"
+   ],
+   "first_seen": "2026-12-11T09:00:07Z",
+   "updated_run": "2026-12-11T09:00:07Z"
   },
   "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt": {
    "auto": true,
