@@ -40,7 +40,6 @@ import io.nekohasekai.sagernet.SagerNet
 import io.nekohasekai.sagernet.bg.BaseService
 import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.database.ProfileManager
-import io.nekohasekai.sagernet.ktx.Logs
 import io.nekohasekai.sagernet.ktx.onMainDispatcher
 import io.nekohasekai.sagernet.ktx.runOnDefaultDispatcher
 import io.nekohasekai.sagernet.ui.MainActivity
@@ -328,6 +327,7 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
         // must NOT check again - the first check's result still
         // stands. Only a fresh launch (background cleared /
         // process killed) checks again.
+        TugyiLog.i("Tugyi home open ${TugyiUpdateService.TUGYI_VERSION_TAG} country=${selectedCountry.code} state=${DataStore.serviceState}")
         if (!DataStore.serviceState.connected && !openCheckDone) {
             openCheckDone = true
             TugyiPing.testCountryAsync(selectedCountry, force = true)
@@ -864,6 +864,7 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
     // connected (tap a country to switch country while connected).
     private fun toggleConnection() {
         if (DataStore.serviceState.canStop) {
+            TugyiLog.i("Tugyi tap disconnect state=${DataStore.serviceState}")
             // Connecting OR Connected: this tap means DISCONNECT.
             // (Bug fix, Hsu 2026-11-06: the old code checked
             // state.connected, and Connecting.connected is false,
@@ -935,6 +936,7 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
                     lastTrafficAt = System.currentTimeMillis()
                     continue
                 }
+                TugyiLog.w("Tugyi idle-watch: no traffic and trafficOk failed, node dead")
                 // Dead node - but re-check the session first: a
                 // manual tap during the check must win over this
                 // failover.
@@ -945,6 +947,7 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
                 // Same order as a tap: ranked first, fresh unranked
                 // nodes after them (see onCountryTapped).
                 val order = if (ranked.isNotEmpty()) ranked + (ids - ranked) else ids
+                TugyiLog.i("Tugyi ${country.code} connect order size=${order.size} ranked=${ranked.size} profiles=${ids.size}")
                 val current = order.indexOf(DataStore.selectedProxy)
                 val next = if (current >= 0) current + 1 else 0
                 if (next < order.size && next < 5) {
@@ -1152,7 +1155,10 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
         }
         // Ping-gate: do not connect while the open-time ping check
         // for this country is still running.
-        if (!ensurePingReady(country)) return
+        if (!ensurePingReady(country)) {
+            TugyiLog.w("Tugyi tap ${country.code} refused by ping-gate testing=${TugyiPing.isTesting(country)} fresh=${TugyiPing.isRankingFresh(country)} ranked=${TugyiPing.rankedIds(country).size}")
+            return
+        }
         // A new tap cancels any previous failover watch.
         session++
         val mySession = session
@@ -1160,7 +1166,7 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
         watchJob?.cancel()
         switchJob?.cancel()
         selectCountry(country)
-        Logs.i("Tugyi tap connect ${country.code}")
+        TugyiLog.i("Tugyi tap connect ${country.code}")
         setConnStatus("Connecting…", Color.parseColor("#FFC107"))
         setStatus("Connecting ${country.code}…")
         startConnect(country, mySession)
@@ -1207,6 +1213,7 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
             }
             if (mySession != session) return@runOnDefaultDispatcher
             val ranked = TugyiPing.rankedIds(newCountry)
+            TugyiLog.i("Tugyi switch ${oldCountry.code}->${newCountry.code} ranked=${ranked.size} waited=${waited}ms")
             if (ranked.isEmpty()) {
                 // No live node in the new country: go back to the
                 // old country by itself, say the new one failed,
@@ -1257,6 +1264,7 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
                     ids = TugyiEngine.profileIds(country)
                 }
                 if (ids.isEmpty()) {
+                    TugyiLog.w("Tugyi ${country.code} no profiles loaded, cannot connect")
                     onMainDispatcher {
                         setConnStatus("Disconnected", Color.parseColor("#D32F2F"))
                         setStatus("${country.code}: no live node")
@@ -1282,7 +1290,7 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
                         // the watch verifies real traffic and fails
                         // over in-country, so a truly dead node is
                         // still never kept.
-                        Logs.w("Tugyi ${country.code} ranking fresh but empty, connecting in engine order")
+                        TugyiLog.w("Tugyi ${country.code} ranking fresh but empty, connecting in engine order")
                         TugyiPing.testCountryAsync(country, force = true)
                     }
                     // No ranking yet (first run): start a background
@@ -1301,6 +1309,7 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
                 // failover handled by watch.
                 connectToOrder(country, order, 0, mySession)
             } catch (e: Exception) {
+                TugyiLog.e("Tugyi startConnect ${country.code} failed: ${e.javaClass.simpleName}: ${e.message}")
                 onMainDispatcher {
                     setConnStatus("Disconnected", Color.parseColor("#D32F2F"))
                     setStatus("${country.code}: ${e.message}")
@@ -1326,7 +1335,7 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
             }
             return
         }
-        Logs.i("Tugyi connect ${country.code} node ${index + 1}/${order.size} id=$id")
+        TugyiLog.i("Tugyi connect ${country.code} node ${index + 1}/${order.size} id=$id")
         TugyiEngine.selectProfileById(groupId, id)
         onMainDispatcher {
             if (mySession == session) {
@@ -1349,7 +1358,9 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
                     // Verify real traffic through the tunnel first;
                     // if none flows, fail over to the next node in
                     // the SAME country instead of staying stuck.
-                    if (!TugyiIpInfo.trafficOk()) {
+                    val traffic = TugyiIpInfo.trafficOk()
+                    TugyiLog.i("Tugyi ${country.code} node ${index + 1} Connected trafficOk=$traffic")
+                    if (!traffic) {
                         if (index + 1 < order.size && index + 1 < 5) {
                             onMainDispatcher {
                                 setStatus("${country.code}: connected but no traffic, trying next node…")
@@ -1383,6 +1394,7 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
                     return@runOnDefaultDispatcher
                 }
                 if (state == BaseService.State.Stopped) {
+                    TugyiLog.w("Tugyi ${country.code} node ${index + 1} Stopped after ${waited}ms")
                     // This node broke. Try the next one in the SAME country.
                     if (index + 1 < order.size && index + 1 < 5) {
                         onMainDispatcher { setStatus("${country.code}: trying next node…") }
@@ -1408,7 +1420,7 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
             // try the next node in the same country (up to 5),
             // else no live node.
             if (mySession == session) {
-                Logs.w("Tugyi connect ${country.code} node ${index + 1} stuck Connecting 30s, failing over")
+                TugyiLog.w("Tugyi connect ${country.code} node ${index + 1} stuck Connecting 30s, failing over")
                 if (index + 1 < order.size && index + 1 < 5) {
                     onMainDispatcher { setStatus("${country.code}: trying next node…") }
                     SagerNet.stopService()

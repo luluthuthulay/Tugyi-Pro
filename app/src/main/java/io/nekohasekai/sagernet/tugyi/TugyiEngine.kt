@@ -147,7 +147,7 @@ object TugyiEngine {
             try {
                 GroupManager.updateGroup(group)
             } catch (e: Exception) {
-                io.nekohasekai.sagernet.ktx.Logs.d("Tugyi mirror link restore failed: ${e.message}")
+                io.nekohasekai.sagernet.ktx.TugyiLog.i("Tugyi mirror link restore failed: ${e.message}")
             }
         }
     }

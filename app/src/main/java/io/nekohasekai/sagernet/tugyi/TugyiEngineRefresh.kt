@@ -1,6 +1,5 @@
 package io.nekohasekai.sagernet.tugyi
 
-import io.nekohasekai.sagernet.ktx.Logs
 import io.nekohasekai.sagernet.ktx.runOnDefaultDispatcher
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -90,7 +89,7 @@ object TugyiEngineRefresh {
         val last = TugyiEngine.prefs()
             .getLong(KEY_LAST_WAKE_PREFIX + country.code, 0L)
         if (now - last < COOLDOWN_MS) {
-            Logs.d("Tugyi engine wake ${country.code}: cooldown, skip")
+            TugyiLog.i("Tugyi engine wake ${country.code}: cooldown, skip")
             return
         }
         val reason = if (liveCount == 0) "all_down" else "slow"
@@ -108,7 +107,7 @@ object TugyiEngineRefresh {
         val last = TugyiEngine.prefs()
             .getLong(KEY_LAST_WAKE_PREFIX + country.code, 0L)
         if (now - last < EMERGENCY_COOLDOWN_MS) {
-            Logs.d("Tugyi engine wake ${country.code}: emergency cooldown, skip")
+            TugyiLog.i("Tugyi engine wake ${country.code}: emergency cooldown, skip")
             return
         }
         sendWake(country, "emergency_all_down", null)
@@ -134,20 +133,20 @@ object TugyiEngineRefresh {
                     .build()
                 client.newCall(request).execute().use { response ->
                     if (!response.isSuccessful) {
-                        Logs.d("Tugyi engine wake ${country.code}: " +
+                        TugyiLog.i("Tugyi engine wake ${country.code}: " +
                             "HTTP ${response.code} (endpoint missing?)")
                         return@runOnDefaultDispatcher
                     }
                     TugyiEngine.prefs().edit()
                         .putLong(KEY_LAST_WAKE_PREFIX + country.code, now)
                         .apply()
-                    Logs.d("Tugyi engine wake ${country.code}: " +
+                    TugyiLog.i("Tugyi engine wake ${country.code}: " +
                         "accepted ($reason), polling for new list")
                     startPolling(country)
                 }
             } catch (e: Exception) {
                 // Silent: a failed wake-up must never affect the app.
-                Logs.d("Tugyi engine wake ${country.code} failed: ${e.message}")
+                TugyiLog.i("Tugyi engine wake ${country.code} failed: ${e.message}")
             }
         }
     }
@@ -165,7 +164,7 @@ object TugyiEngineRefresh {
                 if (!isActive) break
                 TugyiAutoPull.checkNow()
                 if (TugyiEngine.lastHash(country) != hashBefore) {
-                    Logs.d("Tugyi engine wake ${country.code}: new list arrived")
+                    TugyiLog.i("Tugyi engine wake ${country.code}: new list arrived")
                     break
                 }
             }

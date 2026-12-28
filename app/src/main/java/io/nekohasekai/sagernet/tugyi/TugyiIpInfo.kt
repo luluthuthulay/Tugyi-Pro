@@ -1,6 +1,5 @@
 package io.nekohasekai.sagernet.tugyi
 
-import io.nekohasekai.sagernet.ktx.Logs
 import org.json.JSONObject
 import java.net.URL
 
@@ -54,7 +53,7 @@ object TugyiIpInfo {
                 lon = lon
             )
         } catch (e: Exception) {
-            Logs.d("Tugyi IP info failed: ${e.message}")
+            TugyiLog.i("Tugyi IP info failed: ${e.message}")
             null
         }
     }
@@ -78,7 +77,7 @@ object TugyiIpInfo {
             conn.setRequestProperty("User-Agent", "TugyiPro/1.0")
             conn.responseCode == 204
         } catch (e: Exception) {
-            Logs.d("Tugyi traffic check failed: ${e.message}")
+            TugyiLog.i("Tugyi traffic check failed: ${e.message}")
             false
         }
     }

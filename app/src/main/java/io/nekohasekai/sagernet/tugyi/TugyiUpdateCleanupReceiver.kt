@@ -3,7 +3,6 @@ package io.nekohasekai.sagernet.tugyi
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import io.nekohasekai.sagernet.ktx.Logs
 
 /**
  * Delete the kept update APK the moment its update installs.
@@ -22,7 +21,7 @@ class TugyiUpdateCleanupReceiver : BroadcastReceiver() {
             val appContext = context.applicationContext
             val kept = TugyiUpdateService.keptRecord(appContext)
             TugyiUpdateService.deleteKeptApk(appContext)
-            Logs.i("Kept APK deleted after install: " + (kept?.name ?: "none"))
+            TugyiLog.i("Kept APK deleted after install: " + (kept?.name ?: "none"))
         } catch (_: Exception) {
             // Deletion is best-effort; the start-up fallback covers a miss.
         }

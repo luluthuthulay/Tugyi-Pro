@@ -5,7 +5,6 @@ import io.nekohasekai.sagernet.fmt.hysteria.HysteriaBean
 import io.nekohasekai.sagernet.fmt.shadowsocks.ShadowsocksBean
 import io.nekohasekai.sagernet.fmt.trojan.TrojanBean
 import io.nekohasekai.sagernet.fmt.v2ray.VMessBean
-import io.nekohasekai.sagernet.ktx.Logs
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -108,13 +107,13 @@ object TugyiDeadReport {
                 .post(body.toRequestBody("application/json".toMediaType()))
                 .build()
             client.newCall(request).execute().use { response ->
-                Logs.d(
+                TugyiLog.i(
                     "Tugyi dead-report: ${identities.length()} nodes " +
                         "-> ${response.code}"
                 )
             }
         } catch (e: Exception) {
-            Logs.d("Tugyi dead-report failed: ${e.message}")
+            TugyiLog.i("Tugyi dead-report failed: ${e.message}")
         }
     }
 }

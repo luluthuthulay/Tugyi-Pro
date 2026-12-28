@@ -4,7 +4,6 @@ import io.nekohasekai.sagernet.bg.proto.UrlTest
 import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.database.ProfileManager
 import io.nekohasekai.sagernet.database.SagerDatabase
-import io.nekohasekai.sagernet.ktx.Logs
 import io.nekohasekai.sagernet.ktx.runOnDefaultDispatcher
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -163,7 +162,11 @@ object TugyiPing {
         val group = SagerDatabase.groupDao.allGroups()
             .firstOrNull { it.name == TugyiEngine.groupName(country) } ?: return
         val profiles = SagerDatabase.proxyDao.getByGroup(group.id)
-        if (profiles.isEmpty()) return
+        if (profiles.isEmpty()) {
+            TugyiLog.w("Tugyi ping ${country.code}: no profiles, test skipped")
+            return
+        }
+        TugyiLog.i("Tugyi ping ${country.code} test start profiles=${profiles.size}")
         // 2 at a time while a tunnel is live, 10 when idle (Hsu,
         // 2026-11-06: all 10 nodes at once; Hiddify/sing-box test
         // 10 at a time, NekoBox 5 by default).
@@ -180,7 +183,7 @@ object TugyiPing {
                         } catch (e: Exception) {
                             profile.status = 3
                             profile.ping = 0
-                            Logs.d("Tugyi ping ${country.code} failed: ${e.message}")
+                            TugyiLog.i("Tugyi ping ${country.code} failed: ${e.message}")
                         }
                         profile
                     }
@@ -191,7 +194,7 @@ object TugyiPing {
         try {
             ProfileManager.updateProfile(results)
         } catch (e: Exception) {
-            Logs.d("Tugyi ping save failed: ${e.message}")
+            TugyiLog.i("Tugyi ping save failed: ${e.message}")
         }
         val live = results
             .filter { it.ping > 0 }
@@ -211,7 +214,8 @@ object TugyiPing {
             }
         }
         saveRanking(country, ranked)
-        Logs.d("Tugyi ping ${country.code}: ${ranked.size}/${results.size} live")
+        TugyiLog.i("Tugyi ping ${country.code}: ${ranked.size}/${results.size} live best=${live.firstOrNull()?.ping ?: -1}ms" +
+            if (ranked.isEmpty()) " ALL-DEAD (phone network?)" else "")
         // Auto-remove dead nodes (Hsu, 2026-12-10: "မရတော့တဲ့ nodes
         // တွေ auto ဖယ်ထုတ်မယ်"): a node that failed this test is
         // deleted from the group, not just dropped from the ranking,
@@ -232,11 +236,11 @@ object TugyiPing {
                     ProfileManager.deleteProfile(group.id, profile.id)
                     removed++
                 } catch (e: Exception) {
-                    Logs.d("Tugyi ping ${country.code}: remove dead failed: ${e.message}")
+                    TugyiLog.i("Tugyi ping ${country.code}: remove dead failed: ${e.message}")
                 }
             }
             if (removed > 0) {
-                Logs.d("Tugyi ping ${country.code}: removed $removed dead nodes")
+                TugyiLog.i("Tugyi ping ${country.code}: removed $removed dead nodes")
             }
             // Report the dead identities to the engine (Hsu,
             // 2026-12-10: engine does it all itself): the engine

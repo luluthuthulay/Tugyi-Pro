@@ -1,7 +1,6 @@
 package io.nekohasekai.sagernet.tugyi
 
 import io.nekohasekai.sagernet.database.DataStore
-import io.nekohasekai.sagernet.ktx.Logs
 import io.nekohasekai.sagernet.ktx.runOnDefaultDispatcher
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -72,11 +71,11 @@ object TugyiAutoPull {
                         // Apply failed (fetch blocked?): keep the old
                         // hash so the next poll retries instead of
                         // waiting for a new engine publish.
-                        Logs.d("Tugyi auto-pull ${country.code}: apply failed, will retry")
+                        TugyiLog.i("Tugyi auto-pull ${country.code}: apply failed, will retry")
                     }
                 } catch (e: Exception) {
                     // Silent fallback: keep the last saved live list.
-                    Logs.d("Tugyi auto-pull ${country.code} failed: ${e.message}")
+                    TugyiLog.i("Tugyi auto-pull ${country.code} failed: ${e.message}")
                 }
             }
         }
