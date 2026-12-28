@@ -24,7 +24,9 @@ class ProxyInstance(profile: ProxyEntity, var service: BaseService.Interface? = 
         super.buildConfig()
         lastSelectorGroupId = super.config.selectorGroupId
         //
-        if (notTmp) Logs.d(config.config)
+        // Tugyi Pro: never dump the full config to the log - it
+        // carries node credentials and fills the 1MB log in a few
+        // connects (Hsu field log 2026-12-28).
         if (notTmp && BuildConfig.DEBUG) Logs.d(JavaUtil.gson.toJson(config.trafficMap))
     }
 
@@ -38,7 +40,7 @@ class ProxyInstance(profile: ProxyEntity, var service: BaseService.Interface? = 
         super.init()
         pluginConfigs.forEach { (_, plugin) ->
             val (_, content) = plugin
-            Logs.d(content)
+            // Tugyi Pro: plugin config not logged (credentials).
         }
     }
 

@@ -73,6 +73,12 @@ object TugyiAutoPull {
                         // waiting for a new engine publish.
                         TugyiLog.i("Tugyi auto-pull ${country.code}: apply failed, will retry")
                     }
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    // Normal lifecycle (home paused): not a failure,
+                    // do not log it as one (Hsu field log 2026-12-28:
+                    // "auto-pull failed: ScopeCoroutine was cancelled"
+                    // on every open).
+                    throw e
                 } catch (e: Exception) {
                     // Silent fallback: keep the last saved live list.
                     TugyiLog.i("Tugyi auto-pull ${country.code} failed: ${e.message}")
