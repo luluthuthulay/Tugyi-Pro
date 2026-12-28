@@ -41,7 +41,7 @@ object TugyiUpdateService {
      * and the home update strip compare the latest Tugyi-Pro
      * release tag against it. Bump this to the new tag on EVERY
      * release push. */
-    const val TUGYI_VERSION_TAG = "v1.0.35"
+    const val TUGYI_VERSION_TAG = "v1.0.36"
 
     private const val LATEST_URL =
         "https://github.com/luluthuthulay/Tugyi-Pro/releases/latest"
@@ -288,13 +288,43 @@ object TugyiUpdateService {
         info: ReleaseInfo,
         destDir: File,
         onProgress: (Int) -> Unit
+    ): Result<File> {
+        // v1.0.36 (Hsu, 2026-12-28: "Phoenix Pro မှာဆို မလိုဘူးလေ
+        // Vpn ဖွင့်လဲ ရမယ်" - the update must work with a VPN on):
+        // binding to the underlying physical network fails with
+        // EPERM when ANOTHER app's VPN is up and this app is inside
+        // its tunnel (only the VPN owner or an excluded app may
+        // bypass). fetchLatest already fell back to the unbound
+        // client; the download did not, so the update died with
+        // "Binding socket to network failed: EPERM". Now the
+        // download falls back the same way: bound first (own VPN
+        // up, bypass keeps the download off the tunnel), unbound
+        // on failure (through whatever network is up).
+        val bound = boundClient(context, downloadClient)
+        val first = attemptDownloadWithClient(
+            url, viaProxy, info, destDir, onProgress, bound ?: downloadClient
+        )
+        if (first.isSuccess || bound == null) return first
+        Log.i(TAG, "Update download: bound attempt failed, retrying unbound")
+        onProgress(0)
+        return attemptDownloadWithClient(
+            url, viaProxy, info, destDir, onProgress, downloadClient
+        )
+    }
+
+    private suspend fun attemptDownloadWithClient(
+        url: String,
+        viaProxy: Boolean,
+        info: ReleaseInfo,
+        destDir: File,
+        onProgress: (Int) -> Unit,
+        client: OkHttpClient
     ): Result<File> = withContext(Dispatchers.IO) {
         try {
             destDir.mkdirs()
             val dest = File(destDir, info.apkName)
             val tmp = File(destDir, info.apkName + ".tmp")
             if (tmp.exists()) tmp.delete()
-            val client = boundClient(context, downloadClient) ?: downloadClient
             val req = Request.Builder()
                 .url(url)
                 .header("User-Agent", "TugyiPro (Android update)")
