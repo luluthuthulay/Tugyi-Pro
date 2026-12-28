@@ -82,10 +82,11 @@ class MainActivity : ThemedActivity(),
         // the fragments and their code stay, so they can come back.
         // The update now lives on the home strip, so About (with
         // its Check update) is no longer needed in the menu.
+        // v1.0.35 (Hsu, 2026-12-28: "ဒီမှာထည့်မယ်" - put it here,
+        // in the drawer): Log comes back next to Settings.
         navigation.menu.findItem(R.id.nav_configuration)?.isVisible = false
         navigation.menu.findItem(R.id.nav_group)?.isVisible = false
         navigation.menu.findItem(R.id.nav_route)?.isVisible = false
-        navigation.menu.findItem(R.id.nav_logcat)?.isVisible = false
         navigation.menu.findItem(R.id.nav_traffic)?.isVisible = false
         navigation.menu.findItem(R.id.nav_tools)?.isVisible = false
         navigation.menu.findItem(R.id.nav_tuiguang)?.isVisible = false
