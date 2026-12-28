@@ -71,10 +71,18 @@ class LogcatFragment : ToolbarFragment(R.layout.layout_logcat),
         )
         var offset = 0
         for (line in span.lines()) {
-            val color = getColorForLine(line)
-            span.setSpan(
-                color, offset, offset + line.length, SPAN_EXCLUSIVE_EXCLUSIVE
-            )
+            // Tugyi Pro: only colour INFO/ERROR/WARN lines. A span
+            // per line over 512KB makes the Logs screen slow to
+            // open, worst on low-RAM phones.
+            if (line.contains("INFO[") || line.contains(" [Info]") ||
+                line.contains("ERROR[") || line.contains(" [Error]") ||
+                line.contains("WARN[") || line.contains(" [Warning]")
+            ) {
+                span.setSpan(
+                    getColorForLine(line), offset, offset + line.length,
+                    SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
             offset += line.length + 1
         }
         binding.textview.text = span

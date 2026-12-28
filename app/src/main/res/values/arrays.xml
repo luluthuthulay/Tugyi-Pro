@@ -512,7 +512,7 @@
     </string-array>
 
     <string-array name="log_level" translatable="false">
-        <item>none</item>
+        <item>info</item>
         <item>warn</item>
         <item>info</item>
         <item>debug</item>
