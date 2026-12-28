@@ -64,7 +64,10 @@ class LogcatFragment : ToolbarFragment(R.layout.layout_logcat),
 
     private fun reloadSession() {
         val span = SpannableString(
-            String(SendLog.getNekoLog(50 * 1024))
+            // Tugyi Pro: show the last 512KB on screen (was 50KB,
+            // ~500 lines - the Phoenix eviction trap). Send log
+            // still exports the full file.
+            String(SendLog.getNekoLog(512 * 1024))
         )
         var offset = 0
         for (line in span.lines()) {

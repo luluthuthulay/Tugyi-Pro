@@ -64,7 +64,12 @@ class SagerNet : Application(),
                 cacheDir.absolutePath + "/",
                 filesDir.absolutePath + "/",
                 externalAssets.absolutePath + "/",
-                DataStore.logBufSize,
+                // Tugyi Pro log max (Hsu 2026-12-28, lessons from
+                // Phoenix/CEIR: 500/300-line caps evicted the exact
+                // lines needed; both were raised to ~1000 lines /
+                // ~400KB): minimum 1MB so a whole connect-failover
+                // sequence plus ping tests stays in neko.log.
+                maxOf(DataStore.logBufSize, 1024),
                 true, // Tugyi Pro: always write neko.log (Logs screen)
                 nativeInterface, nativeInterface, LocalResolverImpl
             )
