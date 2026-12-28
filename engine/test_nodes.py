@@ -2,6 +2,18 @@
 """
 Tugyi Pro engine v7 (phone-proven pattern filter, per Hsu phone tests 2026-11-05).
 
+v9 changes (2026-12-28, Hsu: "Oak ကို AMKT လို probe-all ထည့်ပေး" -
+add oak like AMKT, probe-all):
+- Oak subscription (6 VLESS WS TLS nodes: SG 3, TH 1, JP 1, US 1,
+  from oak6677.github.io/oakk/trial.json's link field) joins as a
+  probe-all source for all four countries, same treatment as
+  AMKT: country from the node's own name, pattern filter skipped
+  (VLESS WS TLS is outside the v4 pattern, so without the
+  exception every oak node would be dropped before probing).
+  Probe + blocklist + ranking still decide what ships; oak nodes
+  are pattern tier 2, so they reach a list only when they probe
+  live and the tier-0/1 pool leaves room (TH most likely).
+
 v8 changes (2026-11-27, Hsu: HK removed completely, Thai replaces it;
 "Thai, SG, US, JP" are the four countries; AMKT nodes probed
 without the pattern filter; two engine jobs run in parallel):
@@ -170,6 +182,28 @@ def is_amkt_source(source_url):
     return source_url in (AMKT_SHEET_URL, AMKT_TXT_URL)
 
 
+# Oak subscription (Hsu, 2026-12-28: "Oak ကို AMKT လို probe-all
+# ထည့်ပေး"). Base64 subscription of 6 VLESS WS TLS nodes (SG 3,
+# TH 1, JP 1, US 1), found via oak6677.github.io/oakk/trial.json's
+# link field (its key field is truncated in the source, unusable).
+# VLESS WS TLS is outside the v4 phone-proven pattern, so oak gets
+# the AMKT treatment: country from the node's own name, pattern
+# filter skipped, probe + blocklist + ranking decide what ships.
+OAK_URL = "https://vip.lovetulip69.com/vip/oakvip"
+
+
+def is_oak_source(source_url):
+    """True for the oak subscription source."""
+    return source_url == OAK_URL
+
+
+def is_probe_all_source(source_url):
+    """True for sources probed without the pattern filter (AMKT
+    free list, oak subscription): country comes from the node's
+    own name/host and every node is probe-tested."""
+    return is_amkt_source(source_url) or is_oak_source(source_url)
+
+
 # Hosts whose AMKT display name carries no country word, routed by
 # the sheet's Country column instead (verified 2026-11-27):
 # 34.215.61.168 = AMKT04 US node (sheet: United States, AWS
@@ -194,6 +228,7 @@ SOURCES = {
         ("https://gist.githubusercontent.com/cybershieldvpn/d7981da88de440c4ef8ee9271b32eb6f/raw/cybershieldvpn", False),
         (AMKT_SHEET_URL, False),
         (AMKT_TXT_URL, False),
+        (OAK_URL, False),
     ],
     "jp": [
         ("https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-JP.txt", True),
@@ -204,6 +239,7 @@ SOURCES = {
         ("https://gist.githubusercontent.com/cybershieldvpn/d7981da88de440c4ef8ee9271b32eb6f/raw/cybershieldvpn", False),
         (AMKT_SHEET_URL, False),
         (AMKT_TXT_URL, False),
+        (OAK_URL, False),
     ],
     "us": [
         ("https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-US.txt", True),
@@ -215,14 +251,16 @@ SOURCES = {
         ("https://gist.githubusercontent.com/cybershieldvpn/d7981da88de440c4ef8ee9271b32eb6f/raw/cybershieldvpn", False),
         (AMKT_SHEET_URL, False),
         (AMKT_TXT_URL, False),
+        (OAK_URL, False),
     ],
     # TH replaces HK (Hsu, 2026-11-27: "Hk ကို လုံးဂ ဖြုတ်လိုက်မယ်",
-    # "Thai ကို အစားထိုး"). Thai nodes come only from AMKT, so the
-    # AMKT sources are the whole list; other sources have no Thai
-    # entries and are not listed here.
+    # "Thai ကို အစားထိုး"). Thai nodes come only from AMKT and oak
+    # (2026-12-28), so those probe-all sources are the whole list;
+    # other sources have no Thai entries and are not listed here.
     "th": [
         (AMKT_SHEET_URL, False),
         (AMKT_TXT_URL, False),
+        (OAK_URL, False),
     ],
 }
 
@@ -1046,8 +1084,9 @@ def run_country(code):
                 # name/host first, sheet Country column as fallback).
                 items = [(uri, True) for uri, c in decode_amkt_sheet(raw)
                          if c == code]
-            elif is_amkt_source(url):
-                # Raw txt: country from the node's own name/host.
+            elif is_probe_all_source(url):
+                # AMKT raw txt / oak subscription: country from the
+                # node's own name/host, pattern filter skipped.
                 items = [(line, True) for line in decode_subscription(raw)
                          if amkt_country(line) == code]
             else:
@@ -1057,8 +1096,8 @@ def run_country(code):
             record_health(url, code, False, AUTO_STATE)
             continue
         kept = 0
-        for line, is_amkt in items:
-            if not is_amkt and not already_specific and not matches_country(line, code):
+        for line, probe_all in items:
+            if not probe_all and not already_specific and not matches_country(line, code):
                 continue
             key = node_identity(line)
             if key is None or key in seen:
@@ -1069,10 +1108,10 @@ def run_country(code):
             # BEFORE live-testing, so MAX_TEST is not wasted on them.
             # EXCEPTION (Hsu, 2026-11-27: TH/SG/US AMKT nodes are
             # probed WITHOUT the pattern filter - check them all,
-            # take the best): AMKT nodes skip this filter, because
-            # Hsu already saw their ms on his own phone in the AMKT
-            # app. The filter still applies to every other source.
-            if not is_amkt and not is_working_pattern(line, url, code):
+            # take the best; oak joined 2026-12-28 on the same
+            # terms): probe-all nodes skip this filter. The filter
+            # still applies to every other source.
+            if not probe_all and not is_working_pattern(line, url, code):
                 continue
             if key in BLOCKLIST:
                 continue
@@ -1098,11 +1137,11 @@ def run_country(code):
     # sits past MAX_TEST in a 1000+ node list.
     # YLT first in the probe set too (v7.2): a long VLESS list must
     # never crowd the phone-proven YLT nodes out of MAX_TEST.
-    # AMKT second (2026-11-27): Hsu saw their ms on his phone, so
+    # Probe-all (AMKT + oak) second (2026-11-27, oak 2026-12-28):
     # they must actually be probed, not crowded out by big-list
     # nodes either. Final ranking below is still tier-first.
     unique.sort(key=lambda t: (0 if is_ylt_source(t[1]) else 1,
-                               0 if is_amkt_source(t[1]) else 1,
+                               0 if is_probe_all_source(t[1]) else 1,
                                pattern_tier(t[0], t[1], code)))
     print(f"[{code}] pattern-unique={len(unique)}", flush=True)
     candidates = [u for u, _src in unique[:MAX_TEST]]
