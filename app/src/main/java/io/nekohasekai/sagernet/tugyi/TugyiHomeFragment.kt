@@ -583,6 +583,25 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
         val intent = Intent(Intent.ACTION_VIEW).apply {
             setDataAndType(uri, "application/vnd.android.package-archive")
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            // v1.0.37 (Hsu field 2026-12-28): the MIUI installer
+            // (com.miui.packageinstaller) ignores the intent grant
+            // flag and dies with "Permission Denial: opening
+            // provider ... FileProvider ... not exported". The
+            // ClipData URI + explicit per-package grants below are
+            // the forms MIUI honours.
+            clipData = android.content.ClipData.newRawUri("", uri)
+        }
+        try {
+            val handlers = context.packageManager.queryIntentActivities(
+                intent, PackageManager.MATCH_DEFAULT_ONLY
+            )
+            for (h in handlers) {
+                context.grantUriPermission(
+                    h.activityInfo.packageName, uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
+            }
+        } catch (_: Exception) {
         }
         runCatching { startActivity(intent) }.onFailure {
             setStatus("Could not open installer")
