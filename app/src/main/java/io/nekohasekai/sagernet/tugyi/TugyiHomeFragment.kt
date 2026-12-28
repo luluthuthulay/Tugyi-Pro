@@ -1269,17 +1269,21 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
                 val ranked = TugyiPing.rankedIds(country)
                 if (ranked.isEmpty()) {
                     if (TugyiPing.isRankingFresh(country)) {
-                        // The ping-gate already ensured a test ran for
-                        // this country: an empty ranking means the test
-                        // found no live node. Do NOT connect to a dead
-                        // node - report it and re-test in the
-                        // background so a later tap can connect if a
-                        // node comes back.
-                        onMainDispatcher {
-                            setStatus("${country.code}: no live node")
-                        }
+                        // Hsu field 2026-12-28: "Node တွေက မပျက်ဘူး
+                        // code error" - he was right. This branch
+                        // refused the connect AND never reset the
+                        // Connecting UI, so the home stayed on
+                        // Connecting forever until an off/on toggle.
+                        // A ping test where EVERY node fails is the
+                        // all-dead case (phone network moment, e.g.
+                        // test ran during an update install), not
+                        // proof the nodes are dead. Fall through and
+                        // connect in engine order like first run:
+                        // the watch verifies real traffic and fails
+                        // over in-country, so a truly dead node is
+                        // still never kept.
+                        Logs.w("Tugyi ${country.code} ranking fresh but empty, connecting in engine order")
                         TugyiPing.testCountryAsync(country, force = true)
-                        return@runOnDefaultDispatcher
                     }
                     // No ranking yet (first run): start a background
                     // test for the next tap, and connect now in the
@@ -1309,11 +1313,17 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
         country: TugyiCountry, order: List<Long>, index: Int, mySession: Long
     ) {
         val id = order.getOrNull(index) ?: run {
-            onMainDispatcher { setStatus("${country.code}: no live node") }
+            onMainDispatcher {
+                setConnStatus("Disconnected", Color.parseColor("#D32F2F"))
+                setStatus("${country.code}: no live node")
+            }
             return
         }
         val groupId = TugyiEngine.groupId(country) ?: run {
-            onMainDispatcher { setStatus("${country.code}: no live node") }
+            onMainDispatcher {
+                setConnStatus("Disconnected", Color.parseColor("#D32F2F"))
+                setStatus("${country.code}: no live node")
+            }
             return
         }
         Logs.i("Tugyi connect ${country.code} node ${index + 1}/${order.size} id=$id")
