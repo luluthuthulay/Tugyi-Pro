@@ -40,6 +40,7 @@ import io.nekohasekai.sagernet.SagerNet
 import io.nekohasekai.sagernet.bg.BaseService
 import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.database.ProfileManager
+import io.nekohasekai.sagernet.ktx.Logs
 import io.nekohasekai.sagernet.ktx.onMainDispatcher
 import io.nekohasekai.sagernet.ktx.runOnDefaultDispatcher
 import io.nekohasekai.sagernet.ui.MainActivity
@@ -1159,6 +1160,7 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
         watchJob?.cancel()
         switchJob?.cancel()
         selectCountry(country)
+        Logs.i("Tugyi tap connect ${country.code}")
         setConnStatus("Connecting…", Color.parseColor("#FFC107"))
         setStatus("Connecting ${country.code}…")
         startConnect(country, mySession)
@@ -1314,6 +1316,7 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
             onMainDispatcher { setStatus("${country.code}: no live node") }
             return
         }
+        Logs.i("Tugyi connect ${country.code} node ${index + 1}/${order.size} id=$id")
         TugyiEngine.selectProfileById(groupId, id)
         onMainDispatcher {
             if (mySession == session) {
@@ -1384,6 +1387,30 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
                         }
                     }
                     return@runOnDefaultDispatcher
+                }
+            }
+            // Watch window expired (Hsu field 2026-12-28: stuck
+            // on Connecting, only an off/on toggle connected):
+            // the state stayed Connecting for the whole 30s and
+            // the old code just exited the watch, leaving the UI
+            // stuck on Connecting forever with no failover. Treat
+            // a hung Connecting exactly like a broken node: stop,
+            // try the next node in the same country (up to 5),
+            // else no live node.
+            if (mySession == session) {
+                Logs.w("Tugyi connect ${country.code} node ${index + 1} stuck Connecting 30s, failing over")
+                if (index + 1 < order.size && index + 1 < 5) {
+                    onMainDispatcher { setStatus("${country.code}: trying next node…") }
+                    SagerNet.stopService()
+                    delay(900)
+                    connectToOrder(country, order, index + 1, mySession)
+                } else {
+                    SagerNet.stopService()
+                    TugyiEngineRefresh.wakeEngineEmergency(country)
+                    onMainDispatcher {
+                        setConnStatus("Disconnected", Color.parseColor("#D32F2F"))
+                        setStatus("${country.code}: no live node")
+                    }
                 }
             }
         }

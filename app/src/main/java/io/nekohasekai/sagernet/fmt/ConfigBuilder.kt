@@ -165,7 +165,11 @@ fun buildConfig(
 
         log = LogOptions().apply {
             level = when (DataStore.logLevel) {
-                0 -> "panic"
+                // Tugyi Pro (Hsu field 2026-12-28: Logs screen
+                // empty): the upstream default 0 = "panic" writes
+                // almost nothing, so the drawer Log he asked for
+                // showed a blank page. Minimum is info now.
+                0 -> "info"
                 1 -> "warn"
                 2 -> "info"
                 3 -> "debug"

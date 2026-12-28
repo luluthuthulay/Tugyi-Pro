@@ -5,7 +5,7 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.os.SystemClock
-import android.util.Log
+import io.nekohasekai.sagernet.ktx.Logs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.Dns
@@ -41,7 +41,7 @@ object TugyiUpdateService {
      * and the home update strip compare the latest Tugyi-Pro
      * release tag against it. Bump this to the new tag on EVERY
      * release push. */
-    const val TUGYI_VERSION_TAG = "v1.0.37"
+    const val TUGYI_VERSION_TAG = "v1.0.38"
 
     private const val LATEST_URL =
         "https://github.com/luluthuthulay/Tugyi-Pro/releases/latest"
@@ -235,10 +235,10 @@ object TugyiUpdateService {
             if (proxy.isSuccess) {
                 val file = proxy.getOrNull()!!
                 if (containsTag(file, info.tag)) return@withContext proxy
-                Log.i(TAG, "Update download: Lovable served a file without ${info.tag} — falling back to GitHub")
+                Logs.i("Update download: Lovable served a file without ${info.tag} — falling back to GitHub")
                 file.delete()
             } else {
-                Log.i(TAG, "Update download: Lovable failed — falling back to GitHub")
+                Logs.i("Update download: Lovable failed — falling back to GitHub")
             }
         }
         attemptDownload(context, info.apkUrl, false, info, destDir, onProgress)
@@ -305,7 +305,7 @@ object TugyiUpdateService {
             url, viaProxy, info, destDir, onProgress, bound ?: downloadClient
         )
         if (first.isSuccess || bound == null) return first
-        Log.i(TAG, "Update download: bound attempt failed, retrying unbound")
+        Logs.i("Update download: bound attempt failed, retrying unbound")
         onProgress(0)
         return attemptDownloadWithClient(
             url, viaProxy, info, destDir, onProgress, downloadClient
@@ -330,11 +330,11 @@ object TugyiUpdateService {
                 .header("User-Agent", "TugyiPro (Android update)")
                 .get()
                 .build()
-            Log.i(TAG, "Update download: start " + info.apkName + if (viaProxy) " via Lovable" else " via GitHub")
+            Logs.i("Update download: start " + info.apkName + if (viaProxy) " via Lovable" else " via GitHub")
             val t0 = SystemClock.elapsedRealtime()
             client.newCall(req).execute().use { resp ->
                 if (!resp.isSuccessful) {
-                    Log.i(TAG, "Update download: HTTP " + resp.code)
+                    Logs.i("Update download: HTTP " + resp.code)
                     return@withContext Result.failure(
                         IOException("HTTP ${resp.code}")
                     )
@@ -342,7 +342,7 @@ object TugyiUpdateService {
                 val body = resp.body
                     ?: return@withContext Result.failure(IOException("Empty body"))
                 val total = body.contentLength()
-                Log.i(TAG, "Update download: headers HTTP " + resp.code + " size=" + total + " after=" + (SystemClock.elapsedRealtime() - t0) + "ms")
+                Logs.i("Update download: headers HTTP " + resp.code + " size=" + total + " after=" + (SystemClock.elapsedRealtime() - t0) + "ms")
                 body.byteStream().use { input ->
                     tmp.outputStream().use { out ->
                         val buf = ByteArray(64 * 1024)
@@ -369,7 +369,7 @@ object TugyiUpdateService {
                     Result.failure(IOException("Rename failed"))
                 } else {
                     onProgress(100)
-                    Log.i(TAG, "Update download: done " + dest.length() + " bytes")
+                    Logs.i("Update download: done " + dest.length() + " bytes")
                     Result.success(dest)
                 }
             }
@@ -378,7 +378,7 @@ object TugyiUpdateService {
                 File(destDir, info.apkName + ".tmp").delete()
             } catch (_: Exception) {
             }
-            Log.i(TAG, "Update download: failed " + e.javaClass.simpleName + ": " + e.message)
+            Logs.i("Update download: failed " + e.javaClass.simpleName + ": " + e.message)
             Result.failure(e)
         }
     }
