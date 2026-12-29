@@ -81,10 +81,18 @@ class TrafficLooper
     }
 
     private suspend fun loop() {
-        val delayMs = DataStore.speedInterval.toLong()
+        // Tugyi Pro: home Download/Upload + data usage need this
+        // loop always. A stored speedInterval of 0 (Settings first
+        // entry, persisted when Settings was opened) killed the
+        // loop and the home showed "--" / 0 B while Connected
+        // (Hsu field screenshot + log 2026-12-29: no traffic-count
+        // lines at all). Never let it be 0.
+        val delayMs = maxOf(DataStore.speedInterval.toLong(), 1000L)
         val showDirectSpeed = DataStore.showDirectSpeed
         val profileTrafficStatistics = DataStore.profileTrafficStatistics
-        if (delayMs == 0L) return
+        io.nekohasekai.sagernet.tugyi.TugyiLog.i(
+            "Tugyi speed loop start delayMs=$delayMs stored=${DataStore.speedInterval}"
+        )
 
         var trafficUpdater: TrafficUpdater? = null
         var proxy: ProxyInstance?
