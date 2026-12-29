@@ -590,33 +590,6 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
             setDataAndType(uri, "application/vnd.android.package-archive")
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        // Grant explicitly to every installer we can name, not
-        // only query results: MIUI's installer must hold the grant
-        // before it opens the provider (Hsu field 2026-12-29,
-        // v1.0.43 -> v1.0.44 in-app update still denied).
-        val targets = mutableSetOf(
-            "com.miui.packageinstaller",
-            "com.android.packageinstaller",
-            "com.google.android.packageinstaller"
-        )
-        try {
-            val handlers = context.packageManager.queryIntentActivities(
-                intent, PackageManager.MATCH_DEFAULT_ONLY
-            )
-            for (h in handlers) targets.add(h.activityInfo.packageName)
-        } catch (_: Exception) {
-        }
-        var granted = 0
-        for (pkg in targets) {
-            try {
-                context.grantUriPermission(
-                    pkg, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION
-                )
-                granted++
-            } catch (_: Exception) {
-            }
-        }
-        TugyiLog.i("Tugyi installer launch granted=$granted/${targets.size}")
         runCatching { requireActivity().startActivity(intent) }.onFailure {
             setStatus("Could not open installer")
             latestRelease?.let { showUpdateAvailable(it) }

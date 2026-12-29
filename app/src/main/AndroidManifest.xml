@@ -48,17 +48,6 @@
         <intent>
             <action android:name="io.nekohasekai.sagernet.plugin.ACTION_NATIVE_PLUGIN" />
         </intent>
-        <!-- Tugyi Pro update install (Hsu field 2026-12-29): without
-             this, queryIntentActivities for the APK installer
-             returns empty on Android 11+ package visibility, so
-             the explicit FileProvider grant never reached the
-             MIUI installer and it died with Permission Denial. -->
-        <intent>
-            <action android:name="android.intent.action.VIEW" />
-            <data android:mimeType="application/vnd.android.package-archive" />
-        </intent>
-        <package android:name="com.miui.packageinstaller" />
-        <package android:name="com.android.packageinstaller" />
     </queries>
 
     <application
