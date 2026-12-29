@@ -581,16 +581,14 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
         val uri = FileProvider.getUriForFile(
             context, context.packageName + ".fileprovider", file
         )
+        // Phoenix Pro form exactly (Hsu 2026-12-29: "Phoenix
+        // အတိုင်း ရေး"; Phoenix MainActivity: ACTION_VIEW +
+        // FileProvider URI + NEW_TASK|GRANT_READ, started from
+        // the Activity). Phoenix is not denied on this phone;
+        // Tugyi's Fragment-started form was.
         val intent = Intent(Intent.ACTION_VIEW).apply {
             setDataAndType(uri, "application/vnd.android.package-archive")
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            // v1.0.37 (Hsu field 2026-12-28): the MIUI installer
-            // (com.miui.packageinstaller) ignores the intent grant
-            // flag and dies with "Permission Denial: opening
-            // provider ... FileProvider ... not exported". The
-            // ClipData URI + explicit per-package grants below are
-            // the forms MIUI honours.
-            clipData = android.content.ClipData.newRawUri("", uri)
         }
         // Grant explicitly to every installer we can name, not
         // only query results: MIUI's installer must hold the grant
@@ -619,7 +617,7 @@ class TugyiHomeFragment : ToolbarFragment(R.layout.tugyi_home) {
             }
         }
         TugyiLog.i("Tugyi installer launch granted=$granted/${targets.size}")
-        runCatching { startActivity(intent) }.onFailure {
+        runCatching { requireActivity().startActivity(intent) }.onFailure {
             setStatus("Could not open installer")
             latestRelease?.let { showUpdateAvailable(it) }
         }
