@@ -41,3 +41,10 @@ vless://14c80e0e-f7ce-4991-94fc-99a1db4a9b1e@159.89.87.21:28190?flow=xtls-rprx-v
 
 # 2026-12-10 phone test JP: Hy2 45.32.10.7:443 DEAD from Myanmar (JP 9/10 live).
 hysteria2://96ab5cd282733fd4c312a61f972f330a@45.32.10.7:443?sni=vp3.yysyy.online&path=%2f&allow_insecure=1
+
+# auto 2026-12-29: phone-reported dead from Myanmar (merged by commit job)
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@149.88.107.38:52014
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@178.83.114.115:52014
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@178.83.114.34:52014
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@178.83.114.43:52014
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@178.83.114.88:52014
